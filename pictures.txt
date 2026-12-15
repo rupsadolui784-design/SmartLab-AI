@@ -1,7 +1,0 @@
-Useful screenshots include:
-- Dashboard showing computer status and health scores.
-- Computer monitoring page with CPU, RAM, disk, and network metrics.
-- AI analysis or Gemini troubleshooting output.
-- Alerts, incidents, and issue reports.
-- PDF reporting or report archive.
-- Real/simulator mode selection.
