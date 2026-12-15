@@ -1,416 +1,564 @@
 # SmartLab AI
 ### Intelligent Digital Twin-Based Computer Laboratory Management System
 
-SmartLab AI is an intelligent computer laboratory management system that integrates **Machine Learning (ML), Google's Gemini API (Large Language Model), and Digital Twin technology** to monitor computer systems, evaluate laboratory health, detect unusual system behaviour, and generate AI-assisted diagnostic insights.
+## 1. Project Overview
 
-The system provides a centralized platform for monitoring computers connected through an existing local Wi-Fi/LAN network. It collects system-level metrics, processes monitoring data using Machine Learning techniques, and utilizes Google's Gemini API to generate contextual explanations and maintenance recommendations.
+SmartLab AI is an intelligent computer laboratory management system that combines **Machine Learning (ML), Google's Gemini API (Large Language Model), and Digital Twin technology** to monitor computer systems, evaluate laboratory health, detect unusual system behaviour, and provide AI-assisted diagnostic insights.
 
-SmartLab AI supports two operating modes: **Real Monitoring Mode**, which monitors actual physical computers, and **Simulation Mode**, which uses automatically generated virtual computer metrics to demonstrate and test the system.
+The system collects computer performance metrics over an existing local Wi-Fi/LAN network and presents them through an interactive dashboard.
 
----
+SmartLab AI combines two important forms of intelligence:
 
-## Project Objectives
+- **Machine Learning:** Analyses monitored system metrics, evaluates computer health, and identifies unusual behaviour.
+- **Google Gemini API:** Uses the available monitoring information and ML results to generate natural-language diagnostic explanations and recommendations.
 
-- Develop a Digital Twin representation of computers within a laboratory.
-- Monitor system parameters such as CPU utilization, RAM usage, disk usage, uptime, network activity, and installed software.
-- Evaluate computer health using the Adaptive SmartLab Health Index (ASHI).
-- Apply Machine Learning techniques to identify anomalies and unusual system behaviour.
-- Integrate Google's Gemini API to generate contextual explanations, possible causes, and maintenance recommendations.
-- Provide a centralized dashboard for computer monitoring, alerts, issue management, and report generation.
-- Support both physical computer monitoring and simulated laboratory environments.
-- Demonstrate the practical integration of Machine Learning and Large Language Models in computer laboratory management.
+The application supports two operating modes: **Real Monitoring Mode** and **Simulation Mode**.
 
----
+## 2. Project Objectives
 
-## Key Features
+- Monitor multiple computers connected to the same local network.
+- Represent monitored computers through a digital-twin-based interface.
+- Evaluate computer and laboratory health using the Adaptive SmartLab Health Index (ASHI).
+- Apply Machine Learning techniques to identify unusual system behaviour.
+- Generate AI-assisted diagnostic explanations using Google's Gemini API.
+- Provide a centralized dashboard for monitoring laboratory computers.
+- Support both real-time monitoring and simulated monitoring environments.
 
-### 1. Digital Twin-Based Monitoring
+## 3. Key Features
 
-- Interactive digital representation of laboratory computers.
-- Real-time collection and visualization of system metrics.
-- Individual computer status and health information.
-- Centralized monitoring through an interactive dashboard.
-- Support for physical and simulated computer environments.
+### 3.1 Digital Twin-Based Monitoring
+- Digital representations of monitored computers.
+- Centralized monitoring of computer performance.
+- System health visualization through an interactive dashboard.
+- Monitoring of parameters such as CPU usage, RAM usage, disk usage, network activity, uptime, and system status.
 
-### 2. Machine Learning-Based Analysis
+### 3.2 Machine Learning Integration
 
-- Adaptive SmartLab Health Index (ASHI) for evaluating computer health.
-- Isolation Forest-based anomaly detection.
-- Identification of unusual system resource-utilization patterns.
-- Computer health evaluation and risk classification.
-- ML-driven insights to support predictive maintenance.
+SmartLab AI incorporates Machine Learning to support intelligent system monitoring.
 
-### 3. Google Gemini API Integration
+**Adaptive SmartLab Health Index (ASHI)**
 
-- Integration with Google's Gemini Large Language Model.
-- Contextual analysis of computer metrics and existing ML analysis.
-- Natural-language explanations of detected system conditions.
-- Identification of possible causes of unusual behaviour.
-- AI-generated troubleshooting recommendations.
-- Preventive maintenance suggestions.
+ASHI evaluates the health of monitored computers using available system metrics and contributes to the overall laboratory health assessment.
 
-**How ML and LLM work together:**
+**Isolation Forest Anomaly Detection**
 
-Machine Learning evaluates computer health and identifies unusual behaviour using monitoring data. Google's Gemini API complements this analysis by interpreting the available metrics and results and generating understandable explanations and recommendations.
+The Isolation Forest algorithm is used to identify unusual patterns in monitored system behaviour. This helps highlight potentially abnormal system conditions for further investigation.
 
-The ML component performs the health evaluation and anomaly detection, while Gemini provides an additional natural-language interpretation layer.
+Machine Learning results are used alongside system monitoring information to support health evaluation, anomaly identification, and alerts.
 
-### 4. Laboratory Management
+### 3.3 Google Gemini API Integration
 
-- Computer inventory and monitoring.
-- Alerts and notification management.
-- Issue reporting and tracking.
-- User authentication and role-based application interfaces.
-- Report generation and report archive.
-- Centralized laboratory monitoring.
+Google Gemini is integrated as the Large Language Model (LLM) component of SmartLab AI.
 
-### 5. Operating Modes
+Its purpose is to make monitoring results easier to understand by generating AI-assisted diagnostic explanations and recommendations.
 
-SmartLab AI provides two operating modes that allow the system to be demonstrated and used in different laboratory environments.
+The integration:
+- Receives relevant monitoring information through the backend.
+- Uses available system metrics and ML-related results as context.
+- Generates natural-language explanations of detected conditions.
+- Provides recommendations that can help users understand potential system issues.
 
-#### A. Real Monitoring Mode
+**Important:** Machine Learning performs the relevant health evaluation and anomaly detection. Gemini provides language-based explanations and recommendations; it does not replace the ML component.
 
-Real Monitoring Mode monitors actual physical computers connected to the same local Wi-Fi/LAN network.
+### 3.4 Laboratory Management
+- Centralized computer monitoring.
+- Computer status and health information.
+- Alert management.
+- Reports and monitoring summaries.
+- Different application interfaces for Admin, Teacher, and Technician roles.
 
-Features:
+### 3.5 Two Operating Modes
 
-- Uses a Python monitoring client installed on participating computers.
-- Collects actual system metrics such as CPU, RAM, disk usage, uptime, and network activity.
-- Sends monitoring information to the central FastAPI backend.
-- Displays connected computers and their current status through the Digital Twin dashboard.
-- Supports computer health evaluation, anomaly detection, alerts, and AI-assisted insights.
+SmartLab AI supports two ways of monitoring a computer laboratory:
 
-**Workflow:**
+1. Real Monitoring Mode
+2. Simulation Mode
 
-Physical Computers → Monitoring Client → Local Wi-Fi/LAN → FastAPI Backend → ML Analysis → Gemini Insights → React Dashboard
+These modes allow the application to be used with actual computers or in a simulated environment.
 
-#### B. Simulation Mode
+## 4. Operating Modes
 
-Simulation Mode provides a virtual laboratory environment using automatically generated computer metrics.
+### 4.1 Real Monitoring Mode
 
-Features:
+Real Monitoring Mode is used to monitor actual physical computers connected to the same Wi-Fi/LAN network.
 
-- Uses the integrated computer simulator.
-- Automatically starts the simulation process through the application's existing workflow when Simulation Mode is selected.
-- Generates virtual computer metrics for monitoring and analysis.
-- Allows users to explore the Digital Twin dashboard without requiring multiple physical computers.
-- Supports demonstration and testing of the monitoring and AI-analysis workflow.
+**How it works:**
 
-**Important:** Users do not need to execute `simulation/simulator.py` manually. The application manages simulator startup through its existing backend workflow.
+1. The central computer runs the SmartLab AI backend and dashboard.
+2. The monitoring client is configured and started on each computer that needs to be monitored.
+3. Each client collects system performance metrics.
+4. The collected information is sent to the central backend through the local network.
+5. The dashboard displays the monitored computers and their system information.
+6. ML-based analysis and Gemini-assisted explanations support intelligent monitoring.
 
-Both operating modes are designed to demonstrate the SmartLab AI monitoring and analysis capabilities using their respective sources of computer metrics.
+**Requirements:**
+- A central computer running the SmartLab AI backend.
+- Other computers connected to the same local network.
+- Python installed on the computers running the monitoring client.
+- The monitoring client configured with the central computer's LAN IP address.
+- Network connectivity between the clients and the backend.
 
----
+### 4.2 Simulation Mode
 
-## Technology Stack
+Simulation Mode allows SmartLab AI to demonstrate its monitoring functionality without requiring multiple physical computers.
+
+The application generates simulated computer metrics and uses them to demonstrate the monitoring dashboard and related functionality.
+
+**How it works:**
+
+1. Start the SmartLab AI application.
+2. Log in to the application.
+3. Navigate to the Monitoring Selection screen.
+4. Select **Simulator Mode**.
+5. The application automatically starts the simulator through its existing backend workflow.
+6. Simulated computer information becomes available for monitoring through the dashboard.
+
+**Important:** Users do not need to run `simulation/simulator.py` manually. The simulator is started automatically after selecting Simulator Mode.
+
+Simulation Mode is useful for demonstrations, testing, and environments where physical laboratory computers are not available.
+
+## 5. Technology Stack
 
 | Component | Technologies |
 |---|---|
-| Frontend | React, Vite, JavaScript, CSS |
+| Frontend | React, Vite, JavaScript |
 | Backend | Python, FastAPI |
 | Database | SQLite |
 | Machine Learning | Scikit-learn, Isolation Forest |
-| LLM Integration | Google Gemini API, Google Gen AI SDK |
+| Large Language Model | Google Gemini API |
+| AI Integration | Google Gen AI SDK |
 | System Monitoring | Python, psutil |
-| Data Processing | NumPy |
-| Communication | REST API, HTTP, Local Wi-Fi/LAN |
+| Data Processing | NumPy, Pandas |
+| Communication | HTTP APIs over local Wi-Fi/LAN |
 
----
+## 6. System Architecture
 
-## System Architecture
+SmartLab AI follows a centralized monitoring architecture.
+
+### Real Monitoring Architecture
 
 ```text
-              OPERATING MODES
-                     |
-          +----------+----------+
-          |                     |
-          v                     v
-    REAL MONITORING         SIMULATION
-          |                     |
-    Physical Computers     Virtual Computers
-          |                     |
-    Python Monitoring      Integrated Simulator
-       Client                    |
-          |                     |
-          +----------+----------+
-                     |
-                     v
-             LOCAL WI-FI / LAN
-                     |
-                     v
-             FASTAPI BACKEND
-                     |
-          +----------+----------+
-          |                     |
-          v                     v
-     MACHINE LEARNING       GOOGLE GEMINI API
-          |                     |
-     ASHI Evaluation       LLM-Based Analysis
-     Anomaly Detection     Explanations
-     Health Assessment     Recommendations
-          |                     |
-          +----------+----------+
-                     |
-                     v
-              SQLITE DATABASE
-                     |
-                     v
-              REACT DASHBOARD
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-       DIGITAL     ALERTS     REPORTS
-        TWIN       & ISSUES
+       COMPUTER LAB
+             |
+     Local Wi-Fi / LAN
+             |
+     -------------------
+     |        |        |
+  Client 1  Client 2  Client 3
+     |        |        |
+     -------------------
+             |
+       FastAPI Backend
+             |
+     -------------------
+     |        |        |
+  Database   ML     Gemini API
+             |
+       React Dashboard
+             |
+       Admin / Teacher /
+         Technician
 ```
 
----
+### Simulation Architecture
 
-## Repository Structure
+```text
+      SmartLab AI Application
+                |
+       Monitoring Selection
+                |
+          Simulator Mode
+                |
+       Automatic Simulator
+             Startup
+                |
+       Simulated Computer
+             Metrics
+                |
+        FastAPI Backend
+                |
+       ML / AI Processing
+                |
+        React Dashboard
+```
+
+## 7. Repository Structure
 
 ```text
 SmartLab-AI/
-|
-|-- client/
-|   |-- agent.py
-|   |-- config.json
-|   |-- requirements.txt
-|   |-- start_agent.bat
-|
-|-- dashboard/
-|   |-- public/
-|   |   |-- images/
-|   |
-|   |-- src/
-|   |   |-- components/
-|   |   |-- pages/
-|   |   |-- services/
-|   |
-|   |-- index.html
-|   |-- package.json
-|   |-- package-lock.json
-|
-|-- server/
-|   |-- app/
-|   |-- generated_reports/
-|   |-- requirements.txt
-|   |-- .gitignore
-|   |-- .env.example
-|
-|-- simulation/
-|   |-- simulator.py
-|
-|-- .gitignore
-|-- README.md
+│
+├── client/
+│   ├── agent.py
+│   ├── config.json
+│   ├── requirements.txt
+│   └── start_agent.bat
+│
+├── dashboard/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+├── server/
+│   ├── app/
+│   ├── generated_reports/
+│   ├── requirements.txt
+│   └── ...
+│
+├── simulation/
+│   └── simulator.py
+│
+├── .gitignore
+└── README.md
 ```
 
----
+The repository contains the monitoring client, frontend dashboard, backend application, and simulation module. Local environment files, virtual environments, generated reports, and other machine-specific files are excluded from version control.
 
-## Requirements
+## 8. System Requirements
 
-Before setting up SmartLab AI, ensure the following are installed:
+Before setting up SmartLab AI, ensure the following are available:
 
-- Windows 10/11 or a compatible operating system.
-- Python 3.10 or later, subject to dependency compatibility.
-- Node.js and npm.
-- Git.
-- A Google Gemini API key for LLM-powered insights.
-- A local Wi-Fi/LAN connection for Real Monitoring Mode.
+- Windows operating system for the documented client startup procedures.
+- Python installed on the central computer and monitoring clients.
+- Node.js and npm for the frontend.
+- Git for cloning the repository.
+- An active local Wi-Fi/LAN network for Real Monitoring Mode.
+- A Google Gemini API key for Gemini-powered explanations.
 
----
+The required Python packages are listed in the respective `requirements.txt` files.
 
-## Installation and Setup
+## 9. Installation and Setup
 
-### 1. Clone the Repository
+### 9.1 Clone the Repository
+
+Open a terminal and execute:
 
 ```bash
 git clone https://github.com/rupsadolui784-design/SmartLab-AI.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd SmartLab-AI
 ```
 
-### 2. Configure the Backend
+### 9.2 Backend Setup
 
 Navigate to the server directory:
 
-```powershell
+```bash
 cd server
 ```
 
-Create and activate a Python virtual environment:
+Create a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\activate
 ```
 
 Install the backend dependencies:
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure Environment Variables
+### 9.3 Configure the Gemini API Key
 
-Create a `.env` file inside the `server/` directory.
+Create a `.env` file inside the `server` directory.
 
-You can use the provided `.env.example` file as a template.
+Add the following configuration:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Replace the placeholder with your own Google Gemini API key.
+Replace `your_gemini_api_key` with your own Google Gemini API key.
 
-**Never upload your actual `.env` file or API key to GitHub.**
+**Security:** Never upload the `.env` file or expose your API key in the frontend or public repository.
 
-### 4. Start the Backend Server
+### 9.4 Start the Backend
 
-From the `server/` directory, run:
+From the `server` directory, execute:
 
-```powershell
+```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-The backend will be available at:
+The backend will be available on port `8000`.
 
-```text
-http://127.0.0.1:8000
+The `0.0.0.0` host setting allows the backend to accept connections through the computer's network interfaces. Ensure that the appropriate firewall rules permit the required local network connections.
+
+### 9.5 Frontend Setup
+
+Open another terminal and navigate to the dashboard directory:
+
+```bash
+cd dashboard
 ```
 
-FastAPI interactive API documentation:
+Install the frontend dependencies:
 
-```text
-http://127.0.0.1:8000/docs
+```bash
+npm install
 ```
 
-For other computers connected to the same network, use the server computer's local IP address instead of `127.0.0.1`.
+Start the frontend development server:
 
-### 5. Configure the Monitoring Client
+```bash
+npm run dev
+```
 
-This step is required for Real Monitoring Mode.
+Open the local address displayed by Vite in your browser.
 
-Open `client/config.json` and configure the backend server address.
+### 9.6 Monitoring Client Setup
+
+For Real Monitoring Mode, the monitoring client must be configured on every physical computer that needs to be monitored.
+
+On each client computer:
+
+1. Obtain the SmartLab AI project files.
+2. Navigate to the `client` directory.
+3. Install the client dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Open `config.json`.
+5. Update the `server_url` with the central server computer's LAN IP address.
 
 Example:
 
 ```json
 {
-    "server_url": "http://SERVER_IP:8000",
+    "server_url": "http://192.168.1.10:8000",
     "interval_seconds": 5,
     "request_timeout_seconds": 5,
     "event_check_interval_seconds": 60
 }
 ```
 
-Replace `SERVER_IP` with the local IP address of the computer running the backend.
+Replace `192.168.1.10` with the actual LAN IP address of the computer running the SmartLab AI backend.
 
-Install the client dependencies:
+**Important:** Do not use `127.0.0.1` or `localhost` as the server address on another computer. Those addresses refer to that other computer itself, not the central server.
 
-```powershell
-cd client
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+The monitoring client can be started using the supplied `start_agent.bat` file.
+
+## 10. Automatically Start the Monitoring Client on Windows
+
+In Real Monitoring Mode, the monitoring client needs to run on every computer that is being monitored.
+
+Instead of manually starting the client every time, Windows provides two convenient methods to launch the batch file automatically.
+
+The supplied batch file is:
+
+```text
+client/start_agent.bat
 ```
 
-Run the monitoring client:
+Before configuring automatic startup, ensure that:
+- The client dependencies are installed.
+- `config.json` contains the correct central server address.
+- The batch file works when started manually.
+- The client computer can communicate with the central server.
 
-```powershell
-python agent.py
+### Method 1: Using Windows Task Scheduler
+
+Task Scheduler can automatically execute the monitoring batch file when a computer starts or when a user logs in.
+
+**Step 1: Open Task Scheduler**
+
+1. Press `Windows + R`.
+2. Type:
+
+```text
+taskschd.msc
 ```
 
-Install and run the monitoring client on each physical computer that needs to be monitored.
+3. Press Enter.
 
-### 6. Start the Frontend Dashboard
+**Step 2: Create a Task**
 
-Open a separate terminal and navigate to the dashboard directory:
+1. Select **Create Task** from the right-side Actions panel.
+2. Enter a task name, for example:
 
-```powershell
-cd dashboard
+```text
+SmartLab AI Monitoring Client
 ```
 
-Install the frontend dependencies:
+3. Add a description if required.
 
-```powershell
-npm install
+**Step 3: Configure the Trigger**
+
+1. Open the **Triggers** tab.
+2. Select **New**.
+3. Choose one of the following:
+   - **At startup:** Starts the task when Windows starts.
+   - **At log on:** Starts the task when a user logs in.
+4. Save the trigger.
+
+**Step 4: Configure the Action**
+
+1. Open the **Actions** tab.
+2. Select **New**.
+3. Choose **Start a program**.
+4. In the Program/script field, browse to the full path of `start_agent.bat`.
+
+Example:
+
+```text
+C:\SmartLab-AI\client\start_agent.bat
 ```
 
-Start the development server:
+5. In the **Start in (optional)** field, enter the client directory:
 
-```powershell
-npm run dev
+```text
+C:\SmartLab-AI\client
 ```
 
-Open the local URL displayed by Vite in your browser.
+Use the actual directory where the project is installed on that computer.
 
-### 7. Select an Operating Mode
+**Step 5: Configure Additional Settings**
 
-After starting the application and logging in, users can select the desired monitoring mode.
+- Review the Conditions and Settings tabs.
+- Configure the task to suit the computer's startup and power settings.
+- If the task needs elevated permissions, configure the appropriate privileges.
 
-- **Real Monitoring:** Monitors physical computers connected through the local network.
-- **Simulation:** Automatically starts the integrated simulator and generates virtual computer metrics.
+**Step 6: Save and Test**
 
-No separate manual simulator execution is required.
+1. Click OK to save the task.
+2. Locate the newly created task in Task Scheduler.
+3. Right-click it and select **Run**.
+4. Verify that the monitoring client starts and connects to the backend.
 
----
+### Method 2: Using the Windows Startup Folder
 
-## Environment Configuration and Security
+The Startup Folder provides a simpler way to launch the monitoring client whenever a user logs into Windows.
 
-Certain files are intentionally excluded from the public repository because they contain private credentials, local runtime information, or machine-specific data.
+**Step 1: Open the Startup Folder**
 
-| Excluded File or Directory | Purpose |
+1. Press `Windows + R`.
+2. Type:
+
+```text
+shell:startup
+```
+
+3. Press Enter.
+
+Windows will open the Startup folder for the currently logged-in user.
+
+**Step 2: Create a Shortcut**
+
+1. Navigate to the project's `client` directory.
+2. Locate `start_agent.bat`.
+3. Right-click the file and select **Create shortcut**.
+4. Copy the shortcut.
+
+**Step 3: Add the Shortcut to Startup**
+
+Paste the shortcut into the Startup folder opened earlier.
+
+**Step 4: Test Automatic Startup**
+
+1. Restart the computer or sign out and sign in again.
+2. Windows should execute the batch file automatically.
+3. Verify that the monitoring client starts and connects to the central server.
+
+**Comparison of Both Methods**
+
+| Feature | Task Scheduler | Startup Folder |
+|---|---|---|
+| Setup | More configuration | Simple |
+| Startup trigger | System startup or user logon | User logon |
+| Additional settings | Available | Limited |
+| Suitable for | More controlled startup configuration | Simple automatic startup |
+
+**Recommendation:** Task Scheduler is useful when more control over startup behaviour is required. The Startup Folder is suitable for a straightforward user-login-based launch.
+
+**Note:** If the computer starts before the network or backend is available, the client may not connect immediately. Verify the client behaviour and configure appropriate retry or startup settings where supported.
+
+## 11. Running SmartLab AI
+
+Once the required setup is complete:
+
+1. Start the backend on the central computer.
+2. Start the frontend.
+3. Open the application in a browser.
+4. Log in using an account configured for the application.
+5. Navigate to the Monitoring Selection screen.
+6. Select the required operating mode.
+
+**For Real Monitoring Mode:**
+- Ensure that the monitoring clients are running on the physical computers.
+- Verify that they are connected to the central backend.
+- Monitor their information through the dashboard.
+
+**For Simulation Mode:**
+- Select Simulator Mode.
+- Allow the application to start the simulator automatically.
+- View the simulated computers through the dashboard.
+
+## 12. Environment Configuration and Security
+
+SmartLab AI uses environment-specific configuration files and local settings.
+
+- Keep API keys in the backend `.env` file.
+- Do not commit `.env` files to GitHub.
+- Do not hardcode API keys in frontend source files.
+- Keep generated reports and local database files out of the public repository where configured by `.gitignore`.
+- Configure the monitoring clients with the correct LAN server address.
+- Do not expose the development backend directly to the public internet.
+
+**Security consideration:** The application is designed for a local laboratory network. Before deploying it in a public or untrusted network, authentication and authorization must be enforced across backend endpoints, and CORS and network access must be restricted appropriately.
+
+## 13. Troubleshooting
+
+| Issue | Things to Check |
 |---|---|
-| `server/.env` | Stores the private Google Gemini API key |
-| `.venv/` | Local Python virtual environments |
-| `node_modules/` | Installed frontend dependencies |
-| `*.db` | Local SQLite database files |
-| `client/computer_id.txt` | Machine-specific computer identifier |
-| `client/last_event_record_id_*.txt` | Local event-tracking information |
-| Generated report files | Runtime-generated PDF reports and archives |
+| Client cannot connect to backend | Verify the server LAN IP, port, firewall, and network connection. |
+| Client is not appearing on dashboard | Check whether the monitoring agent is running and sending data. |
+| Gemini explanations are unavailable | Verify the backend `.env` file, API key, and Gemini API configuration. |
+| Backend fails to start | Check the virtual environment and backend dependencies. |
+| Frontend fails to start | Check Node.js installation and run `npm install` again if necessary. |
+| Simulator does not start | Verify the application workflow and backend logs after selecting Simulator Mode. |
+| Batch file does not start automatically | Verify the Task Scheduler action or Startup Folder shortcut and its file paths. |
 
-These files are created or configured locally when setting up the application.
+## 14. Limitations
 
-**Security Considerations:**
+- Real Monitoring Mode requires computers to be connected to the same reachable local network.
+- Monitoring depends on the client agent running on the respective computers.
+- Simulation Mode uses generated metrics rather than actual hardware measurements.
+- Gemini-powered explanations require a valid API key and an available API service.
+- Anomaly detection identifies unusual patterns; it does not automatically establish the cause of a hardware failure.
+- Public or untrusted network deployment requires additional security hardening.
 
-- Obtain your own Google Gemini API key and configure it in `server/.env`.
-- Never commit API keys, passwords, or other sensitive credentials.
-- The application is designed as a local-network prototype.
-- The current backend should not be exposed directly to the public internet without additional authentication, authorization, and network-security measures.
-- Computer metrics sent to Google's Gemini API are processed through an external service. Consider data privacy before using the integration with sensitive systems.
+## 15. Future Enhancements
 
----
+Potential future improvements include:
 
-## Current Project Scope and Limitations
+- Enhanced anomaly detection and predictive maintenance.
+- More detailed historical monitoring and trend analysis.
+- Advanced reporting and analytics.
+- Improved notification and alert mechanisms.
+- Stronger authentication and authorization.
+- Additional monitoring and diagnostic capabilities.
 
-- The current implementation supports local-network monitoring and simulation.
-- ASHI is used for computer health evaluation.
-- Isolation Forest is used for anomaly detection.
-- Gemini provides natural-language explanations and recommendations based on available monitoring information.
-- The system supports physical and simulated computer environments.
-- SQLite is used for local data storage.
-- The current implementation is a prototype intended for laboratory monitoring and demonstration.
-
----
-
-## Future Enhancements
-
-- Integration of a validated supervised machine learning model for computer failure prediction when sufficient historical failure and maintenance-labelled data becomes available.
-- Enhanced authentication and role-based API authorization.
-- Automated monitoring client deployment.
-- Expanded laboratory analytics and maintenance reporting.
-- Improved scalability for larger computer laboratories.
-- Additional predictive maintenance capabilities.
-
----
-
-## Project Information
+## 16. Project Information
 
 **Project Name:** SmartLab AI
 
-**Category:** Artificial Intelligence / Machine Learning / Digital Twin
+**Project Title:** Intelligent Digital Twin-Based Computer Laboratory Management System
 
-**Architecture:** Client-Server, Local Network
-
-**Primary AI Technologies:** Scikit-learn and Google Gemini API
+**Core Technologies:** Machine Learning, Google Gemini API, Digital Twin Technology
 
 **Repository:** [SmartLab AI – GitHub](https://github.com/rupsadolui784-design/SmartLab-AI)
+
+SmartLab AI aims to make computer laboratory management more intelligent through centralized monitoring, Machine Learning-based analysis, and AI-assisted diagnostics.
