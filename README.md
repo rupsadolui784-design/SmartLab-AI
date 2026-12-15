@@ -244,7 +244,7 @@ SmartLab-AI/
 │   ├── digital-twin.png
 │   ├── ai-predictive-maintenance.png
 │   ├── computers.png
-│   ├── alerts-reports.png
+│   ├── alerts.png
 │   ├── monitoring-selection.png
 │   └── login.png
 │
